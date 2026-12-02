@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: timescale/timescaledb-ha:pg18
+    container_name: smartbuy-db
+    environment:
+      POSTGRES_DB: smartbuy_db
+      POSTGRES_USER: smartbuy_admin
+      POSTGRES_PASSWORD: smartbuy_secret_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - smartbuy_pgdata:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: smartbuy-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  smartbuy_pgdata:
