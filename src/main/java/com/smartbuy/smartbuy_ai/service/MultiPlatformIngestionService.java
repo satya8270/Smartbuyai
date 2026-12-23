@@ -1,5 +1,6 @@
 package com.smartbuy.smartbuy_ai.service;
 
+import org.springframework.cache.annotation.CacheEvict;
 import com.smartbuy.smartbuy_ai.model.PlatformListing;
 import com.smartbuy.smartbuy_ai.model.Product;
 import com.smartbuy.smartbuy_ai.repository.PlatformListingRepository;
@@ -40,6 +41,7 @@ public class MultiPlatformIngestionService {
         this.automationService = automationService;
     }
 
+    @CacheEvict(value = "productHistory", allEntries = true)
     @Transactional
     public PlatformListing ingestListing(
             String productId,
